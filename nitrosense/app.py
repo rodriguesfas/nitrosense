@@ -125,6 +125,10 @@ def _tile(kind: str, title_key: str, css: str, callback, *cb_args) -> Gtk.Button
     btn.set_child(box)
     btn.connect("clicked", callback, *cb_args)
     btn._ns_i18n = title_key  # type: ignore[attr-defined]
+    hint_key = f"{title_key}_hint"
+    hint = t(hint_key)
+    if hint and hint != hint_key:
+        btn.set_tooltip_text(hint)
     return btn
 
 
@@ -452,9 +456,15 @@ class NitroWindow(Adw.ApplicationWindow):
             self.cpu_scale, self.gpu_scale, Gtk.Align.CENTER
         )
 
+        modes_hint = Gtk.Label(wrap=True, xalign=0.5, justify=Gtk.Justification.CENTER)
+        modes_hint.add_css_class("muted")
+        modes_hint.set_max_width_chars(48)
+        self._i18n_bind(modes_hint, "home.modes_hint")
+
         controls = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         controls.set_margin_bottom(4)
         controls.append(modes)
+        controls.append(modes_hint)
         controls.append(fans)
         caps = Gtk.Box(spacing=12, homogeneous=True, halign=Gtk.Align.CENTER)
         cpu_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -729,6 +739,10 @@ class NitroWindow(Adw.ApplicationWindow):
                 lab = child.get_last_child() if child is not None else None
                 if lab is not None:
                     self._i18n_bind(lab, key)
+                hint_key = f"{key}_hint"
+                hint = t(hint_key)
+                if hint and hint != hint_key:
+                    btn.set_tooltip_text(hint)
 
     def _apply_i18n(self) -> None:
         for widget, key, kind in self._i18n_items:
@@ -2785,9 +2799,11 @@ class NitroSenseApplication(Adw.Application):
                 "tray.show": t("tray.show"),
                 "tray.quit": t("tray.quit"),
                 "tray.tooltip": t("tray.tooltip"),
-                "mode.quiet": t("mode.quiet"),
-                "mode.default": t("mode.default"),
-                "mode.performance": t("mode.performance"),
+                "tray.modes_header": t("tray.modes_header"),
+                "tray.mode.quiet": t("tray.mode.quiet"),
+                "tray.mode.default": t("tray.mode.default"),
+                "tray.mode.performance": t("tray.mode.performance"),
+                "tray.power_header": t("tray.power_header"),
                 "tray.gpu_unlock": t("tray.gpu_unlock"),
                 "tray.cpu_unlock": t("tray.cpu_unlock"),
             },

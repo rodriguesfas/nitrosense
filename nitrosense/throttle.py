@@ -92,9 +92,9 @@ def probe(*, hot_c: int = 90) -> ThrottleSnapshot:
         snap.cpu_tdp_w = cpu.tdp_w
     snap.cpu_freq_mhz, snap.cpu_freq_max_mhz = _cpu_freq()
     readings = smi_power_readings()
-    if readings is not None and readings.current_limit_w is not None:
-        snap.gpu_live_w = readings.current_limit_w
-        snap.gpu_default_w = readings.default_limit_w
+    if readings is not None and readings.current_w is not None:
+        snap.gpu_live_w = readings.current_w
+        snap.gpu_default_w = readings.default_w
     snap.gpu_temp_c = _gpu_temp()
     snap.acer_temp_c = _acer_temps()
 

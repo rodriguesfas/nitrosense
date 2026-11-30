@@ -398,25 +398,40 @@ class TrayIcon:
                 **{"icon-name": "window-new-symbolic"},
             ),
             self._item(2, type="separator", visible=True),
+            self._item(
+                9,
+                label=self._L("tray.modes_header", "Notebook mode (pick one)"),
+                enabled=False,
+                visible=True,
+            ),
             self._radio(
                 10,
-                self._L("mode.quiet", "Quiet"),
+                self._L("tray.mode.quiet", "Quiet — less noise"),
                 "quiet",
                 icon_name="power-profile-power-saver-symbolic",
             ),
             self._radio(
                 11,
-                self._L("mode.default", "Default"),
+                self._L("tray.mode.default", "Default — everyday"),
                 "balanced",
                 icon_name="power-profile-balanced-symbolic",
             ),
             self._radio(
                 12,
-                self._L("mode.performance", "Performance"),
+                self._L("tray.mode.performance", "Performance — more power"),
                 "performance",
                 icon_name="power-profile-performance-symbolic",
             ),
             self._item(13, type="separator", visible=True),
+            self._item(
+                18,
+                label=self._L(
+                    "tray.power_header",
+                    "Extra watts (optional — not a profile)",
+                ),
+                enabled=False,
+                visible=True,
+            ),
             self._check(
                 19,
                 self._cpu_unlock_label(),

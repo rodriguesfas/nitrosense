@@ -30,10 +30,9 @@ fi
 
 echo "==> GUI (user desktop entry)"
 mkdir -p "$(dirname "$APP_DESKTOP")" "$APP_ICON_DIR" "$HOME/.config/autostart"
-install -m 0755 "$ROOT/bin/nitrosense" "$ROOT/bin/nitrosense"
-install -m 0755 "$ROOT/bin/nitrosense-helper" "$ROOT/bin/nitrosense-helper"
-install -m 0755 "$ROOT/bin/nitrosense-fixperms" "$ROOT/bin/nitrosense-fixperms"
-install -m 0755 "$ROOT/bin/nitrosense-tgp-restore" "$ROOT/bin/nitrosense-tgp-restore"
+# Source tree: bins already live here — only ensure +x (install src=dst fails).
+chmod 0755 "$ROOT/bin/nitrosense" "$ROOT/bin/nitrosense-helper" \
+  "$ROOT/bin/nitrosense-fixperms" "$ROOT/bin/nitrosense-tgp-restore"
 cp "$ROOT/data/icon.svg" "$APP_ICON_DIR/nitrosense-linux.svg"
 sed -e "s|@EXEC@|$ROOT/bin/nitrosense|g" -e "s|@ICON@|nitrosense-linux|g" \
   "$ROOT/data/nitrosense.desktop.in" > "$APP_DESKTOP"
